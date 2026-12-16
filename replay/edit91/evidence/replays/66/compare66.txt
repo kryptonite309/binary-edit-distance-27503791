@@ -1,0 +1,9 @@
+states.bin PASS
+row64.bin PASS
+keys.bin PASS
+to.bin PASS
+symbols.bin PASS
+weights.bin PASS
+weights.json PASS
+settings.txt PASS
+potential PASS

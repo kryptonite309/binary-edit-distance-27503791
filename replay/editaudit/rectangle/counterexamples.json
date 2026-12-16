@@ -1,0 +1,38 @@
+{
+  "extended": {
+    "width_x": 5,
+    "history": 5,
+    "X": "01111100000111",
+    "Y": "00000111000000",
+    "accepted": "DDDDDDMMMMMMMMIIIIII",
+    "rival": "MDDDDDDMMMMMMMIIIIII",
+    "optimal": "MMMIIMMMMMMMMMDD",
+    "accepted_cost": 12,
+    "minimum_cost": 7,
+    "destination": 969850
+  },
+  "sixfive": {
+    "width_x": 6,
+    "history": 5,
+    "X": "01111110000001111",
+    "Y": "00000011110000000",
+    "accepted": "DDDDDDDMMMMMMMMMMIIIIIII",
+    "rival": "MDDDDDDDMMMMMMMMMIIIIIII",
+    "optimal": "MMMIIIMMMMMMMMMMMDDD",
+    "accepted_cost": 14,
+    "minimum_cost": 9,
+    "destination": 3169532
+  },
+  "sixsix": {
+    "width_x": 6,
+    "history": 6,
+    "X": "01111110000001111",
+    "Y": "00000011110000000",
+    "accepted": "DDDDDDDMMMMMMMMMMIIIIIII",
+    "rival": "MDDDDDDDMMMMMMMMMIIIIIII",
+    "optimal": "MMMIIIMMMMMMMMMMMDDD",
+    "accepted_cost": 14,
+    "minimum_cost": 9,
+    "destination": 10209844
+  }
+}

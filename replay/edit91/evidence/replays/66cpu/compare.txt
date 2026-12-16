@@ -1,0 +1,1 @@
+cmp CPU generated.bin and GPU cuda.bin PASS 7888761888 bytes

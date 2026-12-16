@@ -1,0 +1,178 @@
+\section{Integer verification}\label{sec:cert}
+
+\subsection{The finite claim and its use}
+
+Let $B=2^b$. For each individual labeled arc compute
+$u_e=\ceil{B w_e}$. The matrix $U$ is obtained by adding these
+integers over arcs with the same endpoints. The direction parameter
+$u$ in~\eqref{eq:weights} is distinct from the integer $u_e$.
+Starting with $V_i^{(0)}=2^{52}$ for every state, perform the
+simultaneous updates
+\begin{equation}\label{eq:power}
+ V_i^{(h+1)}
+   =1+\floor{\frac{1}{B}\sum_{e:i\to j}u_e V_j^{(h)}} .
+\end{equation}
+Here and below a sum over outgoing arcs includes every destination.
+After $k$ steps set $V=V^{(k)}$ and check
+\begin{equation}\label{eq:slack}
+ d_i'=B V_i-\sum_{e:i\to j}u_e V_j>0
+ \qquad\text{for every reachable state }i .
+\end{equation}
+The recurrence specifies a reproducible integer vector.
+There is no convergence assumption. In fact any positive vector
+passing the final test would suffice.
+
+\begin{lemma}[Finite computation]\label{lem:finite}
+For the parameters in Table~\ref{tab:receipt} and
+Appendix~\ref{app:prices}, the graph construction and
+\eqref{eq:power} give the counts and minima in
+Table~\ref{tab:receipt}. In particular~\eqref{eq:slack} holds.
+\end{lemma}
+
+\begin{table}[htbp]
+\centering
+\caption{Finite certificates. The widths are ordered by deletion side
+and insertion side. The minimum is taken over every row, numbered
+from zero in discovery order.}\label{tab:receipt}
+\small
+\startreceipttab
+\toprule
+Quantity & Rectangle\squarecol{Square}\\
+\midrule
+$(W_{\xx},W_{\yy},H)$ & $(6,5,5)$\squarecol{$(6,6,6)$}\\
+Supports per input & $16$\squarecol{$32$}\\
+Reachable representatives & $\RectRows$\squarecol{$\SquareRows$}\\
+Arcs, with multiplicity & $\RectArcs$\squarecol{$\SquareArcs$}\\
+Distinct column keys & $\RectKeys$\squarecol{$\SquareKeys$}\\
+Distinct weight expressions & $\RectClasses$\squarecol{$\SquareClasses$}\\
+Precision $b$ & $\RectBits$\squarecol{$\SquareBits$}\\
+Iterations $k$ & $\RectSteps$\squarecol{$\SquareSteps$}\\
+Largest $u_e$ & $\RectMaxWeight$\squarecol{$\SquareMaxWeight$}\\
+Largest $V_i$ & $\RectMaxV$\squarecol{$\SquareMaxV$}\\
+Minimum $d_i'$ & $\RectMinSlack$\squarecol{$\SquareMinSlack$}\\
+First minimizing row & $\RectMinIndex$\squarecol{$\SquareMinIndex$}\\
+Certified threshold & $\RectBound$\squarecol{$\SquareBound$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Computation for Lemma~\ref{lem:finite}]
+The following is the full enumeration procedure, including
+conventions needed to reproduce the row order.
+\begin{enumerate}
+\item Initialize a list containing only the empty root, with index zero.
+Read states in increasing list order, including those subsequently
+appended. For each state try the columns
+$00,11,01,10,D0,D1,I0,I1$ in this order.
+Use Section~\ref{sec:update} and normalize each survivor by
+Section~\ref{sec:quotient}. Reuse an existing index only after a
+full state comparison. Otherwise append the state and assign the
+next index. Record one destination and one column key per survivor.
+Stop when the list is exhausted.
+\item For each side writing a new bit $a$, let $h=\min(H,K)$ and
+let $v$ be the integer represented by its last $h$ pre-update bits,
+newest bit least significant. Use code
+$2^{h+1}+2v+a$ for this side and zero for a silent side.
+From high to low bits, concatenate the two-bit class
+($0,1,2,3$ for match, substitution, deletion, insertion)
+and the two $(H+2)$-bit codes, first side first.
+Use the source orientation and number keys in order of first use.
+\item Decode the key by dropping the leading marker from each nonzero
+code. In a window of length $j$, a support $S$ contributes zero if
+$j\le\max S$ and the sign in~\eqref{eq:walsh} otherwise. A zero
+code contributes zero for all supports. Distinct weight expressions
+are counted by column class and the two ordered vectors of increments.
+Evaluate the product in~\eqref{eq:weights} as a ratio $a_e/b_e$ of
+positive integers, swapping numerator and denominator for an exponent
+of $-1$. Compute
+\[
+ u_e=\floor{\frac{B a_e+b_e-1}{b_e}},
+ \qquad (u_e-1)b_e<B a_e\le u_e b_e.
+\]
+The dictionary calculation uses integers of unrestricted size.
+\item Use two arrays for~\eqref{eq:power}. Compute a whole new
+array before exchanging it with the previous one. Require
+$1\le V_i^{(h)}\le2^{60}$ at each step and $0<u_e<B$.
+A row has at most eight terms. With $b\le50$, its sum is less than
+$2^{113}$. Thus unsigned 128-bit accumulation suffices. The final
+pass checks the degrees, destination and key ranges, and evaluates
+\eqref{eq:slack} against the same final array on both sides.
+\end{enumerate}
+The first step visits precisely the reachable representatives by
+induction on path length. Termination follows from
+Lemma~\ref{lem:shape} and the finite buffers. Equal keys give equal
+costs, directions and increments by construction. The integer
+inequalities in the last two steps are the tests evaluated in
+the accompanying computation. Their recorded results are
+Table~\ref{tab:receipt}. Section~\ref{sec:checks} describes the
+checks on the enumeration and arithmetic.
+\end{proof}
+
+\begin{remark}
+Since $BT\le U$ entrywise, \eqref{eq:slack} gives $TV\le V$.
+An absolute slack of one yields a uniform factor
+$1-1/(B\max_i V_i)$ by dividing each row by $BV_i$.
+This supplies the normalization needed in the proof of
+\cite[Theorem~5]{Kawane}. The factor $1-1/B$ there would follow
+from $d_i'\ge V_i$, which is a stronger premise. The original
+convergence conclusion remains valid with the former factor.
+Our proof uses $\theta=1$.
+\end{remark}
+
+\subsection{A strict comparison without numerical logarithms}
+\label{sec:integer}
+
+All rational parameters have the common denominator $M=10^{14}$.
+Write $x=P_x/M$, $t=P_t/M$ and $u=P_u/M$. To certify a threshold
+$p/q$ with $q>0$, it remains to prove
+\begin{equation}\label{eq:integer}
+ P_x^{2q}P_t^p>M^{2q+p}.
+\end{equation}
+The integers on either side are large. The following short calculation
+checks the comparison using downward rounding. Set $Q=10^{30}$.
+Start with $z=Q$. Read the binary expansions of $2q$ and $p$
+simultaneously from most to least significant bit, padded to
+29 positions. For each pair of digits $i,j$ set
+\begin{equation}\label{eq:nat}
+ z\ \gets\
+ \floor{\frac{\floor{z^2/Q}\,P_x^iP_t^j}{M^{i+j}}}.
+\end{equation}
+If the processed prefixes represent $a,c$, then
+$zM^{a+c}\le QP_x^aP_t^c$. Indeed squaring the inequality and
+multiplying by the factors for the next digits proves it for
+$2a+i,2c+j$ after the two downward roundings.
+Thus $z>Q$ implies~\eqref{eq:integer}.
+Table~\ref{tab:power} gives the exact outputs.
+
+\begin{table}[htbp]
+\centering
+\caption{Integer comparisons with $q=10^8$. The last column gives
+the final integer in~\eqref{eq:nat}, before division by $Q$.}
+\label{tab:power}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Frontier & $p$ & Final $z$\\
+\midrule
+Rectangle & $\RectP$ & $\RectLow$\\
+\squareline{Square & $\SquareP$ & $\SquareLow$\\}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{6\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:sound} every canonical alignment survives.
+Section~\ref{sec:quotient} gives injectivity and
+Section~\ref{sec:features} gives zero expected increments.
+For the \ifextended square\else rectangular\fi\ parameters,
+Lemma~\ref{lem:finite} supplies the row inequality with $\theta=1$.
+Proposition~\ref{prop:mass} gives
+$\bnd\ge 2\log x/(-\log t)$.
+Since $0<t<1$ and Table~\ref{tab:power} proves~\eqref{eq:integer},
+this last quotient exceeds $p/q$.
+\ifextended
+The same proof using the rectangular certificate alone yields
+$\bnd>\RectBound$.
+\fi
+\end{proof}

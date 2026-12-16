@@ -1,0 +1,71 @@
+\ifextended\clearpage\fi
+\section{Rational parameters}\label{app:prices}
+
+Divide each price in Tables~\ref{tab:base} and~\ref{tab:prices} by
+$10^{14}$. In particular, an entry below $10^{14}$ in a Walsh column
+is a positive factor smaller than one. A mask $m$ denotes
+$S=\{j:\text{bit }j\text{ of }m\text{ is set}\}$, with bit zero
+denoting the current letter. Use the columns for $\xx$ and $\yy$
+separately. For example, a deletion whose bit differs from the
+preceding bit of the first word contributes
+the reciprocal of $z_{\xx,\{0,1\}}$ from mask three and no factor
+from the second input. Earlier positions with inadequate history
+contribute one.
+
+\begin{table}[!ht]
+\centering
+\caption{Numerators of the three scalar factors.}\label{tab:base}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Frontier & $P_x$ & $P_t$ & $P_u$\\
+\midrule
+Rectangle & $\RectX$ & $\RectT$ & $\RectU$\\
+\squareline{Square & $\SquareX$ & $\SquareT$ & $\SquareU$\\}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Numerators of the separate Walsh factors. Each row is used
+once per eligible bit on the indicated side.}\label{tab:prices}
+\ifextended\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}\else\small\fi
+\begin{tabular}[t]{@{}rrr@{}}
+\toprule
+\multicolumn{3}{c}{Rectangle, $H=5$}\\
+Mask & $\xx$ & $\yy$\\
+\midrule
+\RectPrices
+\bottomrule
+\ifextended
+\multicolumn{3}{c}{}\\[8pt]
+\multicolumn{3}{c}{\textbf{A worked row for the square}}\\[3pt]
+\multicolumn{3}{@{}p{0.435\linewidth}@{}}{The eight root arcs occur in four
+complementary pairs. Both arcs in each pair have the same destination
+$j$ and rounded weight $a_j$.}\\[4pt]
+\toprule
+$j$ & $a_j$ & $V_j$\\
+\midrule
+\SquareRootData
+\bottomrule
+\multicolumn{3}{c}{}\\[-3pt]
+\multicolumn{3}{@{}p{0.435\linewidth}@{}}{With $V_o=\SquareRootValue$,
+the row slack in~\eqref{eq:slack} is}\\[3pt]
+\multicolumn{3}{c}{$2^{48}V_o-2\sum_{j=1}^4a_jV_j$}\\[2pt]
+\multicolumn{3}{c}{$=\SquareRootSlack$.}\\
+\fi
+\end{tabular}
+\ifextended
+\quad
+\begin{tabular}[t]{@{}rrr@{}}
+\toprule
+\multicolumn{3}{c}{Square, $H=6$}\\
+Mask & $\xx$ & $\yy$\\
+\midrule
+\SquarePrices
+\bottomrule
+\end{tabular}
+\fi
+\end{table}
+\clearpage

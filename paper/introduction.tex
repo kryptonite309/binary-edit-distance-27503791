@@ -1,0 +1,107 @@
+\begin{center}
+{\LARGE\bfseries Finite alignment frontiers for the\\[3pt]
+ binary edit distance constant\par}
+\vspace{7pt}
+{\small Jiarui Xu \enspace$\cdot$\enspace 16 December 2026}
+\end{center}
+
+\begin{abstract}
+The average number of single-letter edits between two independent
+uniform binary strings grows linearly with their common length.
+We prove that the limiting cost per letter exceeds $\claim$%
+\ifextended, in particular $11/40$\fi.
+We associate one optimal alignment to each input pair and bound its
+expected log weight by distributing a unit mass along a finite graph.
+Two independently truncated sets of competing alignments yield graphs
+whose certificates persist when either truncation is enlarged.
+We characterize the centred, complement-invariant input statistics
+available from a fixed window and prove that their anchored Walsh
+representation preserves feasibility of the real row inequalities.
+This equivalence can fail in either direction after rounding.
+Separate weights for the two strings and an integer potential then
+give a finite verification of the bound. The final strict comparison
+uses integer arithmetic throughout.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Edit distance, random words, canonical alignments,
+finite automata, Walsh functions.
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 60C05. Secondary 68R15.
+
+\section{Introduction}\label{sec:intro}
+
+Let $X_n,Y_n$ be independent uniform words in $\{0,1\}^n$.
+Write $d_n=\ed(X_n,Y_n)$ for their Levenshtein distance, with unit
+costs for insertion, deletion and substitution. Concatenating edit
+alignments gives
+$\E d_{n+m}\le \E d_n+\E d_m$. Hence
+\[
+ \bnd=\lim_{n\to\infty}\frac{\E d_n}{n}
+     =\inf_{n\ge1}\frac{\E d_n}{n}
+\]
+exists. The subscript follows the public problem table~\cite{table}.
+A finite computation of the mean distance at one length gives an
+upper bound. For a lower bound we must control all large lengths.
+
+\begin{theorem}\label{thm:main}
+For independent uniform binary inputs and unit edit costs,
+\[
+ \bnd>\frac{\claimP}{\claimQ}=\claim\ifextended>\frac{11}{40}\fi.
+\]
+\end{theorem}
+
+We give a computer-assisted proof. The finite calculation in
+Section~\ref{sec:cert} verifies one inequality per reachable state
+of a deterministic labeled graph. A separate argument in
+Section~\ref{sec:mass} converts these inequalities to a bound at every
+input length with an explicit endpoint correction.
+The certified threshold is $\gain$ above the value $0.2729$ in
+Kawane's 15 December 2026 archive~\cite{Kawane}.
+That entry was still marked as awaiting outside replay on the
+problem table when consulted on 16 December~\cite{table}.
+We make no assertion about the optimality of the parameters or
+the exact value of the limit.
+
+\subsection{Antecedents and contribution}
+
+The analysis of distances between independent strings by counting
+possible edits appears in Ganguly, Mossel and R\'acz
+\cite[Lemma~4.1 and Appendix~A]{GMR}. Bilardi and Schimd
+\cite[Section~6.2]{BS} use a canonical order on edit scripts to
+bound the sizes of edit balls. Their binary Monte Carlo estimate
+of $0.27496$ has a reported $99.9\%$ interval
+$[0.26108,0.28884]$~\cite[Table~6]{BS}.
+\ifextended The threshold in Theorem~\ref{thm:main} is above the
+point estimate and inside this interval. The estimate carries no
+deterministic upper bound. \else We use this estimate only for context. \fi
+Upper bounds for edit distance have also been obtained
+by Rosenfeld~\cite{Rosenfeld} using ideas developed for longest common
+subsequences by Lueker~\cite{Lueker}.
+
+The direct predecessors of the present calculation are public
+computational reports. Jack~\cite{Jack} gives a first-moment argument
+using five rules for optimal alignments and a finite weighted
+automaton, obtaining $0.216276$ for binary words. Pinho's sixth
+round~\cite{Pinho} reports $0.265988$ using a frontier of competing
+paths, a list of forbidden factors, a quotient by complementation,
+eight even Walsh statistics and exact row inequalities.
+Kawane~\cite[Sections~2--5]{Kawane} orders alignments by cost and
+then operation word, omitting a separate gap count. The width-five
+frontier in that work uses pending gap runs, no forbidden list,
+a tilt for the difference of gap counts and an integer certificate.
+We retain these ingredients. In particular, the choice of canonical
+order and the idea of tracking competing paths are inherited.
+
+Here the two sides can use different lag limits. We prove the
+soundness of a reduced update by associating an actual witness to
+each retained score. A sharp bound on adjacent score differences
+permits a compact representation. We show how a certificate passes
+to a larger window even when a state need not identify a unique
+state of the smaller graph. We also give independent weights to
+the two input streams. For each stream we identify the local log
+weights represented by this family up to bounded endpoint terms,
+and transfer the unrounded inequalities in both directions.
+The probabilistic argument uses a prefix-free set of selected paths
+and Jensen's inequality. It works for a non-strict row bound,
+so no estimate of a spectral gap or input concentration is needed.

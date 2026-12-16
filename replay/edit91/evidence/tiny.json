@@ -1,0 +1,77 @@
+[
+  {
+    "n": 1,
+    "pairs": 4,
+    "alignments_per_pair": 3,
+    "distance_counts": {
+      "0": 2,
+      "1": 2
+    },
+    "cost_sum": 2,
+    "normalized_mean": "1/2",
+    "all_64_sums_zero": true,
+    "no_prefix": true,
+    "product_identity": true,
+    "example": {}
+  },
+  {
+    "n": 2,
+    "pairs": 16,
+    "alignments_per_pair": 13,
+    "distance_counts": {
+      "0": 4,
+      "1": 8,
+      "2": 4
+    },
+    "cost_sum": 16,
+    "normalized_mean": "1/2",
+    "all_64_sums_zero": true,
+    "no_prefix": true,
+    "product_identity": true,
+    "example": {}
+  },
+  {
+    "n": 3,
+    "pairs": 64,
+    "alignments_per_pair": 63,
+    "distance_counts": {
+      "0": 8,
+      "1": 24,
+      "2": 26,
+      "3": 6
+    },
+    "cost_sum": 94,
+    "normalized_mean": "47/96",
+    "all_64_sums_zero": true,
+    "no_prefix": true,
+    "product_identity": true,
+    "example": {
+      "steps": [
+        "D0",
+        "11",
+        "00",
+        "I1"
+      ],
+      "cost": 2,
+      "weight": "7444835629974521452414087968946343354411943347611120497251072026262076479853781391813912270748175691537859246124076096571734034383961411/1127582287082578211478712775371150360348995739694512378090000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "n": 4,
+    "pairs": 256,
+    "alignments_per_pair": 321,
+    "distance_counts": {
+      "0": 16,
+      "1": 64,
+      "2": 114,
+      "3": 54,
+      "4": 8
+    },
+    "cost_sum": 486,
+    "normalized_mean": "243/512",
+    "all_64_sums_zero": true,
+    "no_prefix": true,
+    "product_identity": true,
+    "example": {}
+  }
+]

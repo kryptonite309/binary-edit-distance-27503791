@@ -1,0 +1,39 @@
+{
+  "label": "candidate65",
+  "graph": "sixfive",
+  "checked_rows": 213602216,
+  "edges": 827164206,
+  "failed": 0,
+  "slack_lt_vector": 0,
+  "threshold": [
+    27390482,
+    100000000
+  ],
+  "bits": 48,
+  "iterations": 768,
+  "weight_types": 4612,
+  "distinct_monomials": 4550,
+  "weights": "9cc5ce823161a5e06368902db69cb6bc40bb7be7b1d85b1aba48cad0f3440e66",
+  "potential": "1ceb875907719e7ca7fdd516c5929de30656b2165a018b6872ff88b41fe6ec9f",
+  "vector_max": 16846405142194789,
+  "min_slack": 126097392883628,
+  "where_min": 280120,
+  "relative_floor_times_4096": 280147300,
+  "where_relative": 2886229,
+  "plain_rate_enclosure_e18": [
+    273904820168932119,
+    273904820168932120
+  ],
+  "with_contraction_e18": [
+    273904820519883228,
+    273904820519883229
+  ],
+  "graph_sha256": {
+    "keys.bin": "793de3d710b9ca5a0f867d20ceb394af3c8ce6369431d6cc1afc946386dfdcc1",
+    "receipt.bin": "172e77e0f66482e9d6d7e84cd56e060101a8ac193362c04e1abd26a116ff79f3",
+    "rows.bin": "5e3da7d5ec0f8037c2f0976a4606ae58033173aba6a55c54f03cf0e3a80ad6fd",
+    "states.bin": "70f9b2f649ef031ecabba404cfcdeca353776fdd5f2ccf9c5af840874672c9d5",
+    "symbols.bin": "064fcdfa218c10db1e2cdd3ed682dbf6db26548e2e4d9bc912995b7be092e9a4",
+    "to.bin": "ef47c9cd994b3f392000d18db09ea2e8a9e8a1ea1072aeaefed197389c9d2f23"
+  }
+}

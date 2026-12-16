@@ -1,0 +1,39 @@
+{
+  "label": "candidate5b",
+  "graph": "extended",
+  "checked_rows": 43071030,
+  "edges": 166382731,
+  "failed": 0,
+  "slack_lt_vector": 0,
+  "threshold": [
+    27294639,
+    100000000
+  ],
+  "bits": 48,
+  "iterations": 640,
+  "weight_types": 4612,
+  "distinct_monomials": 2268,
+  "weights": "f419e8ee1d56257a16a485b8ad41d0882c9ff3549a6ea0f927b5b9491d2ef20e",
+  "potential": "37bb928b3a6dde48f33c3062eaed6f5ee6e1445114f96c814b8553b8abf7090e",
+  "vector_max": 15965885977730629,
+  "min_slack": 130117597624689,
+  "where_min": 195459,
+  "relative_floor_times_4096": 223833487,
+  "where_relative": 387125,
+  "plain_rate_enclosure_e18": [
+    272946390580061629,
+    272946390580061630
+  ],
+  "with_contraction_e18": [
+    272946390849277987,
+    272946390849277988
+  ],
+  "graph_sha256": {
+    "keys.bin": "793de3d710b9ca5a0f867d20ceb394af3c8ce6369431d6cc1afc946386dfdcc1",
+    "receipt.bin": "7d051f6745e4a6bf14788c577d918de6bb3c785ecf2114b83377e9330e4ee2b8",
+    "rows.bin": "978996f6d9d88348e1e7150846d8344627ac01f9bdfb385b390639c381561b06",
+    "states.bin": "d9242d216ec7a837703b2f5cd5fc0d72ea16aedb9651b405427243db0f970334",
+    "symbols.bin": "bc1133f10c6dcdd099babefe181bc96b40b5d22ce3d9699eb6185f29ada911b5",
+    "to.bin": "388d446bb3445809a4cbd6c4de0c6ef71ec8a7268a3aee1373e9d11d09d1ab5d"
+  }
+}

@@ -1,0 +1,81 @@
+theorem EditPower.span_five :
+  LT.lt
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 100000000000000) (OfNat.ofNat 200000000))
+      (HPow.hPow (OfNat.ofNat 100000000000000) (OfNat.ofNat 27294639)))
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 110342309509522) (OfNat.ofNat 200000000))
+      (HPow.hPow (OfNat.ofNat 48619421019999) (OfNat.ofNat 27294639))) :=
+  _
+
+theorem EditPower.rectangular :
+  LT.lt
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 100000000000000) (OfNat.ofNat 200000000))
+      (HPow.hPow (OfNat.ofNat 100000000000000) (OfNat.ofNat 27390482)))
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 109946328950897) (OfNat.ofNat 200000000))
+      (HPow.hPow (OfNat.ofNat 50038727275730) (OfNat.ofNat 27390482))) :=
+  _
+
+theorem EditPower.square :
+  LT.lt
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 100000000000000) (OfNat.ofNat 200000000))
+      (HPow.hPow (OfNat.ofNat 100000000000000) (OfNat.ofNat 27503791)))
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 109503325911791) (OfNat.ofNat 200000000))
+      (HPow.hPow (OfNat.ofNat 51676780790085) (OfNat.ofNat 27503791))) :=
+  _
+
+theorem PrefixMass.finite :
+  forall {B v X T D n S : Nat},
+  LT.lt (OfNat.ofNat 0) B → PrefixMass.Represents B v X T D n S → LE.le
+    (HMul.hMul
+      (HPow.hPow X (HMul.hMul (HMul.hMul (OfNat.ofNat 2) n) (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) n))))
+      (HPow.hPow T S))
+    (HMul.hMul
+      (HPow.hPow D
+        (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 2) n) (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) n)))
+          S)) (HPow.hPow v (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) n)))) :=
+  _
+
+theorem PrefixMass.eventual :
+  forall {B v X T D p q : Nat} (S : Nat → Nat),
+  LT.lt (OfNat.ofNat 0) B → LT.lt (OfNat.ofNat 0) D → LE.le T D → LT.lt
+      (HPow.hPow D (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) q) p))
+      (HMul.hMul (HPow.hPow X (HMul.hMul (OfNat.ofNat 2) q)) (HPow.hPow T p)) →
+  (forall (n : Nat), LT.lt (OfNat.ofNat 0) n → PrefixMass.Represents B v X T D n (S n)) → Exists
+    (fun (N : Nat) =>
+    forall (n : Nat),
+    LT.lt N n → LT.lt (HMul.hMul (HMul.hMul p n) (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) n)))
+      (HMul.hMul (S n) q)) :=
+  _
+
+theorem EditEndpoint.extra_digit :
+  LT.lt
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 100000000000000) (OfNat.ofNat 2000000000))
+      (HPow.hPow (OfNat.ofNat 100000000000000) (OfNat.ofNat 275037911)))
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 109503325911791) (OfNat.ofNat 2000000000))
+      (HPow.hPow (OfNat.ofNat 51676780790085) (OfNat.ofNat 275037911))) :=
+  _
+
+theorem EditEndpoint.separated :
+  LT.lt (HMul.hMul (OfNat.ofNat 27503791) (OfNat.ofNat 1000000000))
+    (HMul.hMul (OfNat.ofNat 275037911) (OfNat.ofNat 100000000)) :=
+  _
+
+theorem EditEndpoint.square_eventual (S : Nat → Nat)
+  (h :
+    (forall (n : Nat),
+    LT.lt (OfNat.ofNat 0) n → PrefixMass.Represents (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 48))
+      (OfNat.ofNat 17771921473420501) (OfNat.ofNat 109503325911791) (OfNat.ofNat 51676780790085)
+      (OfNat.ofNat 100000000000000) n (S n))) :
+  Exists
+    (fun (N : Nat) =>
+    forall (n : Nat),
+    LT.lt N n → LT.lt
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 275037911) n) (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) n)))
+      (HMul.hMul (S n) (OfNat.ofNat 1000000000))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

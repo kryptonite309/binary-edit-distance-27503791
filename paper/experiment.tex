@@ -1,0 +1,165 @@
+\section{Reproduction and checks}\label{sec:checks}
+
+\subsection{Choosing the parameters}
+
+We searched numerically in the logarithms of $x,t,u$ and the two
+families of Walsh weights. Products of the transition matrix and its
+transpose with trial vectors give a numerical estimate of the leading
+growth factor. With left and right trial vectors $l,r$, the quantity
+used is $l^{\mathsf T}Tr/(l^{\mathsf T}r)$. Weighting each arc $i\to j$
+by $l_i w_e r_j$ and normalizing these products to sum to one gives
+the averages of the exponent vectors in~\eqref{eq:weights}.
+The search uses these averages as gradient estimates. It adjusts
+$\log x$ to bring the estimated growth factor close to one and uses
+a quasi-Newton update in the remaining coordinates to increase
+$2\log x/(-\log t)$.
+
+The resulting prices are rounded to a common decimal grid. A small
+decrease of $x$ gives room for rounding and a finite number of
+potential iterations. The rectangular data use the eighth recorded
+trial, with the numerator of $x$ decreased by $14\,200$ on the
+$10^{14}$ grid.
+\ifextended
+For the square graph we optimized again, including the new Walsh
+factors. The ninth trial guided this choice. The exact integers in
+Appendix~\ref{app:prices} specify the calculation independently of
+platform-dependent rounding during the search.
+\fi
+The final choice of $768$ iterations is part of the
+integer recipe. The exploratory computation can be omitted when
+checking the bound. In particular neither numerical convergence nor
+an assertion that the optimizer found a global maximum enters
+Lemma~\ref{lem:finite}.
+
+\subsection{What was checked}
+
+The graph is stored by row offsets, destination indices and indices
+into a dictionary of column keys. A second evaluation of each
+dictionary entry uses direct products of integer numerators and
+denominators. It compares the upward-rounded results entry by entry
+with the weights used in the matrix calculation. For an additional
+check on the direction of the last comparison, replacing every floor
+in~\eqref{eq:nat} by a ceiling gives an upper enclosure. With $p$
+increased by one at the same denominator, that upper enclosure falls
+below $Q$ for the recorded prices. This test locates the rounding
+boundary of the comparison and gives no upper bound on $\bnd$.
+
+We generated the potential by integer arithmetic on a GPU and checked
+\eqref{eq:slack} on a CPU using the uncompressed adjacency arrays.
+\ifextended
+Only the GPU calculation used the compressed square graph.
+A fresh build of that graph and its potential reproduced the original
+arrays byte for byte.
+\fi
+An alternative verifier reconstructs every transition by enumerating
+competitor routes and tracking cost differences before completion.
+It checks the initial state, the absence of duplicate states,
+reachability in discovery order, the full destination words and
+the edge labels. Thus it checks rejected letters too.
+Its separate row calculation uses products split into smaller
+integers and verifies all rows of the final vector. A third pass
+in Python evaluates the same expression on $1\,029$ selected rows
+per graph, including both the smallest slack and the smallest slack
+relative to $V_i$. These checks require only the final vector.
+
+\begin{table}[htbp]
+\centering
+\caption{Checks on the graph. A letter is one of the eight columns.
+The last line counts all accepted alignments of word pairs of
+individual lengths at most eleven.}\label{tab:checks}
+\small
+\startreceipttab
+\toprule
+Quantity & Rectangle\squarecol{Square}\\
+\midrule
+State and letter combinations & $\RectTried$\squarecol{$\SquareTried$}\\
+Representatives of outdegree zero & $\RectSinks$\squarecol{$\SquareSinks$}\\
+Accepted alignments in the word test & $\RectDiagPaths$\squarecol{$\SquareDiagPaths$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a finite diagnostic, a suffix edit-distance recurrence selected
+the canonical path for every pair of binary words of individual
+lengths zero through eleven, allowing unequal lengths.
+All $(2^{12}-1)^2=16\,769\,025$ selected paths survived each test.
+Table~\ref{tab:checks} includes the extra accepted paths.
+For example, the rectangle accepts six insertions followed by a
+match for $0$ and $0111110$.
+\ifextended
+The square accepts seven deletions followed by a match for
+$01111110$ and $0$.
+\fi
+The canonical alignment places the match first. Thus the graph
+can admit extra paths, as allowed by~\eqref{eq:mass}.
+
+Negative controls include changing a lag limit, flipping a stored
+bit, interchanging the price vectors, altering a Walsh
+support and corrupting the root potential. Each triggered a failure
+in the corresponding check.
+
+\subsection{The scope of the formal checks}
+
+Lean 4.36.0 verified~\eqref{eq:integer} by binary induction
+and evaluation of~\eqref{eq:nat}.
+\ifextended
+It also checked the following conditional argument for the square.
+
+At fixed $n$ put $m=4^n$ and let $S_n$ be the sum of $d_n$ over
+all ordered input pairs. Take the tree of prefixes of the selected
+paths, of height at most $2n$. A leaf $P$ contributes the integer
+\[
+ A_P=B^{2n-\len(P)}\prod_{e\in P}u_e .
+\]
+Here $\len(P)$ counts columns. Each leaf has potential at least one.
+At each branch apply the row bound to the children with multiplicity.
+Induction gives
+$\sum_P A_P\le B^{2n}V_o$ and
+$A_P\ge B^{2n}\prod_{e\in P} w_e$ for each leaf.
+Each traversal counts. The gap factors cancel on each path and
+every Walsh total sums to zero over all pairs. Thus
+\[
+ \prod_P\prod_{e\in P}w_e
+      =(x/2)^{2nm}t^{S_n}.
+\]
+For every $n$ the formal theorem assumes a tree with the specified
+edge and row inequalities, root potential $V_o=\SquareRootValue$,
+exactly $m$ selected leaves and the product identity above.
+It proves the sum bound and the product over all leaves of the
+weight comparisons. A balanced binary proof of the arithmetic--geometric
+mean inequality then gives $x^{2nm}t^{S_n}\le V_o^m$
+after clearing denominators.
+Using~\eqref{eq:nat} with $32$ digits and the stronger target
+$p'/q'=275037911/10^9$, it concludes that $q'S_n>p'nm$ for all
+sufficiently large $n$. Taking the limit gives
+$\bnd\ge p'/q'>\SquareBound$.
+Construction of the trees, the product identity, the graph and
+matrix checks, and passage to the limit remain outside Lean.
+\else
+The universal alignment argument and the graph and matrix
+calculations remain outside this formalization.
+\fi
+
+\subsection{Cost and scope}
+
+For $N$ states, $E$ arcs, $D$ keys and $k$ iterations, the matrix
+calculation takes $(k+1)E$ integer products including the final pass.
+With $c$ bytes per row offset, the main arrays occupy
+\[
+ c(N+1)+6E+12D+16N \quad\text{bytes}.
+\]
+We count four bytes per destination or key, two per label, eight per
+weight and two potential arrays with eight bytes per entry.
+This excludes the graph
+construction, state words and temporary storage. The rectangle uses
+$c=4$, giving $8.60$ GiB.
+\ifextended
+The square uses $c=8$, giving $43.30$ GiB.
+Both the support family and the prices change with the width.
+The difference between our bounds cannot be attributed to any
+one of these changes.
+\fi
+
+Uniform independent bits ensure centring in~\eqref{eq:walsh}.
+The certificate gives no rate of convergence as the lag limits
+increase and no estimate of the remaining error.

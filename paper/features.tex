@@ -1,0 +1,210 @@
+\section{Input statistics and enlargement of the graph}\label{sec:features}
+
+\subsection{A basis for local input weights}
+Fix a history length $1\le H\le\min(W_{\xx},W_{\yy})$.
+For $S\subseteq\{0,\ldots,H\}$ containing zero and of even size,
+define the statistic on a word $Z=Z_0\cdots Z_{n-1}$ by
+\begin{equation}\label{eq:walsh}
+ F_S(Z)=\sum_{k=\max S}^{n-1}\prod_{j\in S}(-1)^{Z_{k-j}}.
+\end{equation}
+Write $\supp_H$ for the set of these supports.
+To form a member of $\supp_H$, add to zero an odd subset of the
+remaining $H$ offsets. Thus $\abs{\supp_H}=2^{H-1}$.
+
+An arc emitting a bit of side $s$ contributes the corresponding
+product in~\eqref{eq:walsh} to coordinate $(s,S)$ when the required
+history exists. In all other cases it contributes zero. This convention
+applies separately to each side even on a diagonal. Every position is
+emitted exactly once, so the sum is $F_S$ of the corresponding input
+word along every alignment. Each summand has expectation zero because
+it is a product of distinct independent unbiased signs. Its even
+number of factors makes it invariant under complementation, including
+the change of orientation in Section~\ref{sec:quotient}.
+The third hypothesis of Proposition~\ref{prop:mass} follows.
+The positive weights $z_{\xx,S},z_{\yy,S}$ in~\eqref{eq:weights}
+can be chosen independently. Exchanging the two inputs exchanges
+deletions with insertions and does not preserve the chosen tie order.
+
+The number of supports has a second interpretation. The following
+statement specifies the sense in which the available statistics are
+complete. It concerns additive input functionals and excludes terms
+that depend on how two letters are paired by the alignment.
+
+\begin{prop}[Local log weights modulo endpoint terms]\label{prop:basis}
+Let $f$ be a real function on $\{0,1\}^{H+1}$ with uniform mean zero
+and $f(v)=f(\boldsymbol{1}-v)$. Write
+\[
+ T_f(Z)=\sum_{k=H}^{n-1} f(Z_k,Z_{k-1},\ldots,Z_{k-H}).
+\]
+There are unique real coefficients $\lambda_S$, $S\in\supp_H$, for
+which
+\[
+ \sup_{n,Z}\left|T_f(Z)-\sum_{S\in\supp_H}\lambda_S F_S(Z)\right|<\infty.
+\]
+All coefficient vectors occur. For a sum of separate functionals of
+two words the two coefficient families are independently identifiable.
+\end{prop}
+\begin{proof}
+For $A\subseteq\{0,\ldots,H\}$ let
+$\chi_A(v)=\prod_{j\in A}(-1)^{v_j}$.
+These characters are an orthonormal basis for the uniform measure
+on the cube~\cite[Section~1.3]{ODonnell}. Indeed the product of two
+distinct characters has a coordinate of mean zero, and their number
+is the dimension of the function space. In
+$f=\sum_A\widehat f_A\chi_A$, the constant coefficient vanishes
+by centring, and odd coefficients vanish by complement invariance.
+
+For a remaining $A$, put $a=\min A$ and $S=A-a$.
+The sum of $\chi_A$ over complete windows is the part of $F_S(Z)$
+with indices $H-a$ through $n-1-a$.
+At most $H$ terms at the ends are omitted, also when $n<H$.
+Consequently one may take
+\[
+ \lambda_S=\sum_{a\ge0:\,a+\max S\le H}\widehat f_{S+a},
+ \qquad
+ \left|T_f-\sum_S\lambda_S F_S\right|
+ \le H\sum_A|\widehat f_A|.
+\]
+Using only the characters with $\min A=0$ realizes every vector.
+
+For uniqueness the products indexed by $(S,k)$ are pairwise
+orthogonal. Each set of input positions $k-S$ uniquely identifies
+its largest position $k$ and then $S$. Hence for uniform $Z$,
+\begin{equation}\label{eq:variance}
+ \operatorname{Var}\!\left(\sum_S b_S F_S(Z)\right)
+       =\sum_S b_S^2\max(0,n-\max S).
+\end{equation}
+A uniformly bounded difference has bounded variance, forcing every
+coefficient difference to vanish. With independent words the two
+variances add, proving the last assertion.
+\end{proof}
+
+Bounded endpoint errors suffice in the limit in
+Proposition~\ref{prop:mass}. A row certificate, however, requires
+an inequality at \emph{every} state, including those with incomplete
+histories. The next result addresses these states explicitly.
+
+\begin{prop}[Equivalence of the unrounded row tests]\label{prop:local}
+Fix the graph, $H,x,t,u$ and $\theta>0$. On each input $s$ choose
+a function $f_s$ as in Proposition~\ref{prop:basis}. Let $T_f$ use
+the extra log weight $f_s$ on every complete window ending at a
+newly emitted bit, with zero on shorter histories or silent steps.
+Let $T_\lambda$ instead use~\eqref{eq:weights} with
+$z_{s,S}=\exp(\lambda_{s,S})$ from Proposition~\ref{prop:basis}.
+Then $T_f V\le\theta V$ admits a strictly positive real vector if
+and only if $T_\lambda V\le\theta V$ does.
+\end{prop}
+
+\begin{proof}
+For each arc $e$ let $r_e$ be the weight for $T_f$ divided by the
+weight for $T_\lambda$. The product of these ratios along \emph{any}
+path from the root is bounded above and below by positive constants.
+Indeed the logarithm of the product is the sum of the two endpoint
+errors in Proposition~\ref{prop:basis}, applied to the recovered
+input words. They may have different lengths and the path need
+not be canonical.
+
+Every directed cycle has ratio product one, since all states are
+reachable and a cycle may be repeated arbitrarily often.
+Thus the maximum $M_i$ of the product along paths from $o$ to
+$i$ is attained on a simple path, by erasing cycles.
+On an arc $e:i\to j$ we have $r_e M_i\le M_j$. If
+$T_\lambda V\le\theta V$, the vector $V'_i=V_i/M_i$ therefore
+satisfies $T_f V'\le\theta V'$ by termwise comparison.
+Interchanging the two sets of weights proves the converse.
+\end{proof}
+
+\begin{remark}[An explicit change of potential]
+For these particular weights one can avoid a path maximization.
+Consider one side, with $m$ bits emitted so far. For a nonempty
+even support $A=S+a$, where $a=\min A$, let $c_j$ be the product in
+\eqref{eq:walsh} for $S$ at position $j$, set to zero for $j<\max S$.
+Define at the current state $i$
+\[
+ D_A(i)=\sum_{j=m-a}^{m-1} c_j .
+\]
+This quantity is well defined on representatives. It needs only
+the last $a+\max S\le H$ bits, the length capped at $H$, and is
+unchanged by a complement. On a step to $i'$ emitting a bit on
+this side, $D_A(i')-D_A(i)=c_m-c_{m-a}$. The complete-window
+increment minus the anchored one is therefore
+\[
+ [m\ge H]c_{m-a}-c_m
+     =D_A(i)-D_A(i')-[m<H]c_{m-a}.
+\]
+On a silent step the difference is zero and $D_A$ is unchanged.
+
+Sum over both sides and nonempty even supports. Set
+\[
+ D(i)=\sum_{s,A}\widehat f_{s,A}D_{s,A}(i),\qquad
+ R(i)=\sum_s (H-\min(H,m_s))\sum_A|\widehat f_{s,A}|.
+\]
+For each arc $e:i\to i'$ the log ratio of the two weights equals
+$D(i)-D(i')+\eta_e$ with
+$|\eta_e|\le R(i)-R(i')$. Indeed the remaining capacity decreases
+by one precisely when that side emits a bit with incomplete history.
+Thus if $T_\lambda V\le\theta V$, the vector
+$V'_i=\exp(D(i)+R(i))V_i$ satisfies $T_f V'\le\theta V'$
+by termwise comparison. In the opposite direction use $-D+R$
+in place of $D+R$.
+Both arguments concern the real edge weights. Appendix~\ref{app:rounding}
+shows that either implication can fail after individual upward rounding.
+\end{remark}
+
+\subsection{Why the two widths can be enlarged separately}
+
+\begin{prop}[Transfer of a certificate]\label{prop:transfer}
+Enlarge either or both lag limits, and optionally increase $H$ within
+the new limits. Keep all original weights and give every new support
+weight one. If the original graph admits a strictly positive $V$
+with $TV\le\theta V$ for some $0<\theta\le1$, then the enlarged
+graph admits a strictly positive vector satisfying the same inequality.
+The same assertion holds for matrices formed by rounding each edge
+up on a fixed grid. A uniform absolute row slack may also be retained.
+\end{prop}
+
+\begin{proof}
+Run the two tests on the same labeled input. As long as a prefix
+survives the wider test, we claim that it survives the narrower one,
+and on each common finite slot the wider score is no greater.
+The claim is true at the root. The runs and occupancies agree through
+the smaller limit after truncation, by Lemma~\ref{lem:shape}.
+On a same-side gap both tests shift the shared entries. On a diagonal
+or opposite gap the wider test admits all offers on the smaller
+range with the same charges and no larger source scores, and may have
+additional offers at the boundary. For a pending run reaching the
+smaller limit, the pending growth at its successor is outside that
+range. The tested signs, read after descending minima, therefore
+cannot reject the narrower process if the wider one survives.
+The adjacent-gap condition agrees in both. This proves the claim by
+induction. Complement normalizations agree because they use the
+same newest bit.
+
+For a reachable wide state $v$, let $A(v)$ be the nonempty set of
+narrow states reached by the same labeled paths as $v$.
+Define
+\[
+ V'(v)=\min_{u\in A(v)}V(u).
+\]
+Choose a path witnessing a minimizer $u$. Every accepted letter at
+$v$ extends that same path to a narrow state $u'$ paired with its
+wide destination $v'$, and $V'(v')\le V(u')$. The weight agrees for
+each such letter because the old windows see identical bits.
+Summing over this subset of narrow letters gives
+$(T'V')(v)\le (TV)(u)\le\theta V'(v)$.
+The construction keeps integral potentials integral and preserves
+each individual rounded weight. A fixed slack on the right side
+is preserved by the same inequality.
+\end{proof}
+
+\begin{example}
+The wide state need not determine its narrow counterpart.
+Read the two paths $(00,10,I1)$ and $(01,11,I1)$ in representative
+coordinates. The final column decodes to $I0$ on both paths.
+For widths $(2,1)$ both reach the same state. Its first buffer
+is $10$ from oldest to newest, with run zero and scores $(2,6)$.
+The other buffer is $1$, with run one and no finite score.
+For widths $(1,1)$ the first-side scores are respectively $2$
+and $4$. Thus deleting the outer slots alone cannot define the
+synchronization used in the proof.
+\end{example}

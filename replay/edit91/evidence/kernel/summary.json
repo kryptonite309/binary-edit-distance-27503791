@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "Exponent.lean": "c90e05a00ead0413ed585cf3e7e91e48a1422fba34c3e51f9cba87a11fea08cb",
+    "Finite.lean": "b2b921dbd3a32503a1f60ee1ef06011128b4849136ffbe432448019c29cdb5b7",
+    "Result.lean": "f6d786febdb1450fd5924f5c8960209a6838e431407699d7cd2254f4a8c9813a"
+  },
+  "negative": {
+    "raise_fraction_in_lean": true,
+    "raise_fraction_in_export": true
+  },
+  "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "fresh": true,
+  "tools": {
+    "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+    "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+    "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+  },
+  "export_sha256": "c448f50e07fd44d09030ee7e036700bde5d3ea8fcf39b90da0fe537ff2bc46fd",
+  "declarations": 1924,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "terms_sha256": "09f79c59bc464377cfc4d5808b1fd4b36c8f842c4e2cb44bc3dd5014d7b98899"
+}

@@ -1,0 +1,39 @@
+{
+  "label": "orig",
+  "graph": "base",
+  "checked_rows": 43071030,
+  "edges": 166382731,
+  "failed": 0,
+  "slack_lt_vector": 0,
+  "threshold": [
+    2729,
+    10000
+  ],
+  "bits": 42,
+  "iterations": 100,
+  "weight_types": 1159,
+  "distinct_monomials": 561,
+  "weights": "4c0d93660feb52d5b3a04a06849a9228990027b5e976afcaf72db1f9d44f0c8c",
+  "potential": "a755fd3ff7e7bdf84821399647a67f1871afb968fbf999cf56130041e8f4f823",
+  "vector_max": 3971911580580068,
+  "min_slack": 2037358818669,
+  "where_min": 198488,
+  "relative_floor_times_4096": 92929087807,
+  "where_relative": 3194098,
+  "plain_rate_enclosure_e18": [
+    272908940057067989,
+    272908940057067990
+  ],
+  "with_contraction_e18": [
+    272916076131698966,
+    272916076131698967
+  ],
+  "graph_sha256": {
+    "keys.bin": "be397cd21ed8b4dc9fc3954a28eb197ab81069c57df47bd83e21f40500d3f47d",
+    "receipt.bin": "7d051f6745e4a6bf14788c577d918de6bb3c785ecf2114b83377e9330e4ee2b8",
+    "rows.bin": "978996f6d9d88348e1e7150846d8344627ac01f9bdfb385b390639c381561b06",
+    "states.bin": "bb679ca484789357bf26ca41ab0e21e18b44841babbb65121073d006a15f57aa",
+    "symbols.bin": "58133a9f3737217aa6808a389a8cabb8785179e2b7ef247f21816cdfc0d477a1",
+    "to.bin": "388d446bb3445809a4cbd6c4de0c6ef71ec8a7268a3aee1373e9d11d09d1ab5d"
+  }
+}

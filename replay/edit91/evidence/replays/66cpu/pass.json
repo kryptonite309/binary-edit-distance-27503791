@@ -1,0 +1,16 @@
+{
+  "case": "66",
+  "seconds": 5604.4,
+  "checked_rows": 986095236,
+  "edges": 3805187809,
+  "potential_sha256": "b3979da477e54baaaecd508c62c7f924e33d2336a3020c1b367512df41f5eff9",
+  "failed": 0,
+  "method": "cpu",
+  "graph": "existing",
+  "strict_threshold": [
+    27503791,
+    100000000
+  ],
+  "log_lower_e18": 275037911099979372,
+  "log_upper_e18": 275037911099979373
+}

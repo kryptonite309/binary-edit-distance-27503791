@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'EditPower.span_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditPower.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditPower.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixMass.finite' depends on axioms: [propext, Quot.sound]
+'PrefixMass.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditEndpoint.extra_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditEndpoint.separated' does not depend on any axioms
+'EditEndpoint.square_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+c90e05a00ead0413ed585cf3e7e91e48a1422fba34c3e51f9cba87a11fea08cb  Exponent.lean
+b2b921dbd3a32503a1f60ee1ef06011128b4849136ffbe432448019c29cdb5b7  Finite.lean
+f6d786febdb1450fd5924f5c8960209a6838e431407699d7cd2254f4a8c9813a  Result.lean
+PASS

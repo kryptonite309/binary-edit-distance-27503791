@@ -1,0 +1,10 @@
+{
+  "scope": "small examples + formal implication, no large arrays",
+  "sha256": {
+    "parameters": "1fb1b12676da07d6f267c31505f73e247e6f95a6b86f2247a23fd0e6c2beea3f",
+    "short_examples": "aaae892cb5d85e37b10f678ceb4c34298b337c29fcf929b5ef498e293fff2c2c",
+    "formal": "3ac7b8494a3d1e699abc6635075ecb458c98d0d4f6a327cea61a07278c70b658",
+    "independent_small": "ee904a37c0b1d0d416945f13472bd8183f47fc482ba3774c6379d3e8d18f5cdd"
+  },
+  "human_review_claimed": false
+}

@@ -1,0 +1,6 @@
+Higher.lean:17:53: error: Tactic `decide` proved that the proposition
+  10 ^ 30 < EditPower.low (10 ^ 30) 109503325911791 51676780790085 100000000000000 32 2000000000 275037912
+is false
+'EditEndpoint.extra_digit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EditEndpoint.separated' does not depend on any axioms
+'EditEndpoint.square_eventual' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

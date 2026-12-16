@@ -1,0 +1,106 @@
+{
+  "early_boundary": {
+    "first": [
+      "00",
+      "00",
+      "00",
+      "00"
+    ],
+    "second": [
+      "00",
+      "11",
+      "00",
+      "00"
+    ],
+    "final": [
+      [
+        "00",
+        0,
+        [
+          4,
+          8
+        ]
+      ],
+      [
+        "00",
+        0,
+        [
+          4,
+          8
+        ]
+      ]
+    ],
+    "log_ratios": [
+      -1,
+      1
+    ]
+  },
+  "rounding": [
+    {
+      "states": 1498,
+      "arcs": 5796,
+      "B": 32,
+      "x": "113/100",
+      "t": "1/4",
+      "zX": "5/4",
+      "zY": "4/5",
+      "u": 1,
+      "theta": 1,
+      "complete": {
+        "iterations": 16,
+        "feasible": false,
+        "positive": 1494,
+        "max_entry": 2823138746300629915598450,
+        "minimum_margin_on_support": 88723698935043616528,
+        "first_min": 605,
+        "degree_keys": 21,
+        "max_price": 16,
+        "min_price": 2
+      },
+      "anchored": {
+        "iterations": 16,
+        "feasible": true,
+        "positive": 1498,
+        "max_entry": 7636739120,
+        "minimum_margin_on_support": 32,
+        "first_min": 436,
+        "degree_keys": 17,
+        "max_price": 16,
+        "min_price": 2
+      }
+    },
+    {
+      "states": 1498,
+      "arcs": 5796,
+      "B": 64,
+      "x": "6/5",
+      "t": "1/6",
+      "zX": "5/4",
+      "zY": "4/5",
+      "u": 1,
+      "theta": 1,
+      "complete": {
+        "iterations": 16,
+        "feasible": true,
+        "positive": 1498,
+        "max_entry": 8359139518,
+        "minimum_margin_on_support": 64,
+        "first_min": 436,
+        "degree_keys": 21,
+        "max_price": 36,
+        "min_price": 3
+      },
+      "anchored": {
+        "iterations": 16,
+        "feasible": false,
+        "positive": 1494,
+        "max_entry": 119536142573647040368602040409,
+        "minimum_margin_on_support": 8547023025384252126152448,
+        "first_min": 605,
+        "degree_keys": 17,
+        "max_price": 36,
+        "min_price": 3
+      }
+    }
+  ]
+}

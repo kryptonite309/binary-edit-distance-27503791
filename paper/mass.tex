@@ -1,0 +1,78 @@
+\section{From row inequalities to expected distance}\label{sec:mass}
+
+A column is one of $00,11,01,10,D0,D1,I0,I1$.
+The first four are diagonals $\diagop$, consuming one bit of each
+word, at cost zero for agreement and one for disagreement.
+A deletion $\delop$ consumes one bit of the first word, an insertion
+$\insop$ one bit of the second, each at cost one.
+An alignment is a sequence of columns spelling the two words.
+Its minimum cost is the edit distance. Indeed, surviving letters of a
+script retain their order and give diagonals, with unmatched positions
+giving gaps, at no greater cost. Conversely each alignment specifies
+a script of its cost.
+
+Consider a finite directed multigraph with root $o$. Each arc $e$
+carries a column with total bit consumption $\ell_e$, cost $c_e$,
+and direction $\delta_e$ equal to $1,-1,0$ on
+$\delop,\insop,\diagop$, respectively. Let $h_e$ be a real vector
+of increments. For each $n$, suppose we can assign to every input
+pair a path from $o$ satisfying the following conditions.
+\begin{enumerate}[label=(\roman*)]
+\item Paths assigned to distinct pairs are distinct as sequences of arcs.
+\item The assigned path consumes $n$ bits per side and has cost $d_n$.
+\item Under the original uniform input law, the total increment
+$F=\sum_{e\text{ traversed}}h_e$ has $\E F=0$.
+\end{enumerate}
+Write $L$ for its number of columns. The graph may contain other paths.
+Parallel arcs count with their multiplicities throughout.
+
+For positive $x,u,z_1,\ldots,z_m$ and $0<t<1$, define
+\begin{equation}\label{eq:weights}
+ w_e=(x/2)^{\ell_e} t^{c_e}u^{\delta_e}\prod_{a=1}^m z_a^{h_{e,a}}.
+\end{equation}
+Let $T_{ij}=\sum_{e:i\to j}w_e$.
+
+\begin{prop}[Prefix mass bound]\label{prop:mass}
+If $V$ is strictly positive and $TV\le\theta V$ with
+$0<\theta\le1$, then for every $n\ge1$,
+\begin{equation}\label{eq:finite}
+ \frac{\E d_n}{n}\ \ge\
+ \frac{\log(x^2/\theta)}{-\log t}
+ -\frac{\log(V_o/\min_i V_i)}{n(-\log t)} .
+\end{equation}
+In particular $\bnd\ge\log(x^2/\theta)/(-\log t)$.
+\end{prop}
+
+\begin{proof}
+Put $p_e=w_e V_j/(\theta V_i)$ on an arc from $i$ to $j$.
+These nonnegative numbers sum to at most one at each source.
+Unfold the graph into a tree of paths. The root has mass one and
+each extension receives its parent's mass multiplied by $p_e$.
+All assigned paths for a fixed $n$ consume exactly $2n$ bits and
+every column consumes at least one. Hence none is a proper prefix
+of another. The finite tree cut off at depth $2n$ therefore assigns
+them total mass at most one, by induction from the leaves.
+
+The gap counts in the two directions are equal, since the two final
+lengths agree. Their common value $g$ gives $L=n+g\ge n$.
+Writing $J$ for the terminal state and taking a factor for every
+traversal, the $4^n$ equiprobable pairs give
+\begin{equation}\label{eq:mass}
+ 1\ge4^n\E\!\left[\prod_{e\text{ traversed}}p_e\right]
+ =\E\!\left[x^{2n}t^{d_n}\theta^{-L}
+          \frac{V_J}{V_o}\prod_{a=1}^m z_a^{F_a}\right].
+\end{equation}
+Apply concavity of the logarithm and use $\E F=0$ to obtain
+\[
+ 2n\log x+\E[d_n]\log t-\E[L]\log\theta
+ \le\log(V_o/\min_i V_i).
+\]
+Since $\log\theta\le0$, replacing $\E L$ by $n$ only decreases
+the left side. Rearranging gives~\eqref{eq:finite}. The graph and
+potential are fixed while $n$ tends to infinity.
+\end{proof}
+
+The input totals can be correlated with the distance and with the
+path length. The proof uses only their unconditional means. It
+also allows $\theta=1$, even if the sum of the weights of \emph{all}
+finite paths diverges.

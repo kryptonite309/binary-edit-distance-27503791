@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headsep=14pt,headheight=14pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[final]{microtype}
+\usepackage{needspace}
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Finite alignment frontiers for the binary edit distance constant},
+ pdfsubject={Working paper, 16 December 2026},
+ pdfauthor={Jiarui Xu},pdfkeywords={edit distance, random strings, finite automata, Walsh functions}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\setlist[enumerate]{topsep=4pt,itemsep=2pt,parsep=2pt,leftmargin=2.2em}
+\setlist[itemize]{topsep=4pt,itemsep=2pt,parsep=2pt,leftmargin=1.7em}
+\setlength\abovedisplayskip{8pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{8pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{tocdepth}{2}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{example}{Example}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\ed}{\operatorname{ed}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\diagop}{\mathsf A}
+\newcommand{\delop}{\mathsf D}
+\newcommand{\insop}{\mathsf I}
+\newcommand{\gapop}{\mathsf G}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\yy}{\mathsf Y}
+\newcommand{\supp}{\mathcal S}
+\newcommand{\bnd}{C_{91}}
+\newcommand{\perpval}{\infty}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\claim}{\ifextended\SquareBound\else\RectBound\fi}
+\newcommand{\claimP}{\ifextended\SquareP\else\RectP\fi}
+\newcommand{\claimQ}{\ifextended\SquareQ\else\RectQ\fi}
+\newcommand{\gain}{\ifextended\SquareDelta\else\RectDelta\fi}
+\input{numbers65.tex}
+\ifextended\input{numbers66.tex}\fi
+\ifextended
+  \newcommand{\startreceipttab}{\begin{tabular}{@{}lrr@{}}}
+  \newcommand{\squarecol}[1]{&#1}
+  \newcommand{\squareline}[1]{#1}
+\else
+  \newcommand{\startreceipttab}{\begin{tabular}{@{}lr@{}}}
+  \newcommand{\squarecol}[1]{}
+  \newcommand{\squareline}[1]{}
+\fi
+\makeatletter
+\def\ps@draft{\def\@oddhead{\footnotesize\scshape Finite alignment frontiers\hfil Binary edit distance}%
+\def\@oddfoot{\footnotesize Working paper\hfil 16 December 2026\hfil\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draft}
+\begin{document}
+\thispagestyle{plain}
+\input{introduction.tex}
+\input{mass.tex}
+\input{frontier.tex}
+\input{features.tex}
+\input{certificate.tex}
+\input{experiment.tex}
+\appendix
+\input{prices.tex}
+\input{rounding.tex}
+\input{disclosure.tex}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

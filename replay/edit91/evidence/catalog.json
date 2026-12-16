@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-16",
+  "catalog": "https://teorth.github.io/optimizationproblems/constants/91a.html",
+  "pull": "https://github.com/teorth/optimizationproblems/pull/876",
+  "merged": true,
+  "utc": "2026-12-15T22:56:05Z",
+  "merge_commit": "07d09a1b4b4fd6419362ad4f1f9d5e51034beb7a",
+  "blobs": {
+    "README.md": "3772468285d37313d0530482ce1fee614c1f468a",
+    "constants/91a.md": "e9696e07caa1f07f340043da41d21abd025b49ce",
+    "CONTRIBUTING.md": "9897431f7d2b77c1c565f10da1bc571eba0b6e8c"
+  },
+  "previous": "0.265988",
+  "lower_strict": "0.2729",
+  "highest_lower_unstarred": "0.216276",
+  "upper": "0.2993752",
+  "starred": true,
+  "source": "https://doi.org/10.5281/zenodo.25249430",
+  "archive_sha256": "4c0f5f29374c442aa8c453b26e5abdd56773571b241bc344e1709e056713e122",
+  "automated": true
+}

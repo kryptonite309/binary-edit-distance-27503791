@@ -1,0 +1,71 @@
+\section{Two limits of the equivalence of local weights}
+\label{app:rounding}
+
+Throughout this appendix take $W_{\xx}=W_{\yy}=H=2$ and write
+$\alpha=5/4$. As in Proposition~\ref{prop:local}, the complete
+rule applies $f_s$ only after two previous bits are available. The
+anchored rule applies the translated character as soon as its own
+support is available.
+
+\paragraph{The endpoint terms can depend on the path.}
+Take $f_{\xx}=(\log\alpha)\chi_{\{0,1\}}$ and $f_{\yy}=0$.
+The two paths of actual columns $(00,00,00,00)$ and
+$(00,11,00,00)$ end at the same representative. On both sides
+the buffer is $00$, the run is zero and the scores are $(4,8)$.
+The complete rule omits the contribution at the second bit. The
+ratios of the complete to the anchored path weights are therefore
+$\alpha^{-1}$ and $\alpha$, respectively. In general the edge
+ratios cannot all be written as $g_i/g_j$ for a single positive
+function on states. This explains the inequalities in the proof of
+Proposition~\ref{prop:local}.
+
+\paragraph{Rounding can destroy either implication.}
+Now take $u=\theta=1$ and
+\[
+ f_{\xx}=(\log\alpha)\chi_{\{1,2\}},\qquad
+ f_{\yy}=-(\log\alpha)\chi_{\{1,2\}}.
+\]
+Both translated supports are $\{0,1\}$. For a buffer let $c$ be
+the product of the last two signs, set to zero if it has fewer
+than two bits. Put $g_i=\alpha^{c_{\xx}(i)-c_{\yy}(i)}$.
+On a side that emits, the complete rule uses the old value of $c$
+and the anchored rule uses the new value. On a silent side $c$
+is unchanged. Consequently $w_f(e)/w_\lambda(e)=g_i/g_j$ on every
+arc $e:i\to j$. In this example the two exact matrices are even
+diagonally similar.
+
+The enumeration of Section~\ref{sec:cert} yields $1\,498$
+representatives, $5\,796$ arcs and four states of outdegree zero.
+For each rule replace every arc weight by $\ceil{B w_e}$ and
+sum over parallel arcs. Call the resulting integer matrices $G$
+and $F$ in the order indicated in Table~\ref{tab:failure}.
+All powers of $\alpha$ have integer exponents, so the entries can
+be evaluated by rational arithmetic.
+
+\begin{table}[!ht]
+\centering
+\caption{Opposite outcomes after rounding. The column for $G$ names
+the feasible rule. For $F$ use the other rule.}
+\label{tab:failure}
+\small
+\begin{tabular}{@{}ccrlrr@{}}
+\toprule
+$x$ & $t$ & $B$ & $G$ & $\min_i (BV-GV)_i$
+ & $\min_{i:y_i>0}(Fy-By)_i$\\
+\midrule
+$113/100$ & $1/4$ & $32$ & Anchored & $32$ & $88723698935043616528$\\
+$6/5$     & $1/6$ & $64$ & Complete & $64$ & $8547023025384252126152448$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Starting at $V=2^{32}\boldsymbol{1}$, perform $16$ simultaneous
+updates $V\gets\boldsymbol{1}+\floor{GV/B}$ componentwise.
+For the other matrix set $y=F^{16}\boldsymbol{1}$. In each case
+$y$ has $1\,494$ positive entries. The table gives $GV<BV$ and
+$(Fy)_i>B y_i$ whenever $y_i>0$. If $FZ\le BZ$ held for a
+strictly positive vector $Z$, choose $i$ maximizing $r=y_i/Z_i$.
+Then $r>0$ and $(Fy)_i\le r(FZ)_i\le B y_i$, a contradiction.
+Thus neither implication in Proposition~\ref{prop:local} extends
+to individual upward rounding on a fixed grid.
+\clearpage

@@ -1,0 +1,129 @@
+{
+  "routes": {
+    "caps": [
+      6,
+      6
+    ],
+    "representatives": 986095236,
+    "lifted_states": 1972190471,
+    "attempted_letters": 7888761888,
+    "accepted_edges": 3805187809,
+    "raw_keys": 18504,
+    "letter_accepted": [
+      845952601,
+      903989778,
+      520368695,
+      354466426,
+      263356101,
+      331766492,
+      141657644,
+      443630072
+    ],
+    "letter_complemented": [
+      0,
+      903989778,
+      0,
+      354466426,
+      0,
+      331766492,
+      0,
+      64
+    ],
+    "degree_frequency": [
+      3345788,
+      78238653,
+      169442564,
+      186512353,
+      238282811,
+      108077927,
+      110496060,
+      61562910,
+      30136170
+    ],
+    "run_frequency": [
+      776825404,
+      178519085,
+      25029990,
+      4424205,
+      954928,
+      265351,
+      76273,
+      0
+    ],
+    "status_frequency": [
+      3805187809,
+      1432852514,
+      1295101194,
+      937080707,
+      418539664,
+      0,
+      0,
+      0
+    ],
+    "score_by_lag_0": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      0
+    ],
+    "digit_frequencies_0": [
+      1360699723,
+      972978370,
+      1778218838,
+      677101954,
+      1001727163,
+      0,
+      0,
+      125845368
+    ],
+    "score_by_lag_1": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      0
+    ],
+    "digit_frequencies_1": [
+      1361850478,
+      942760450,
+      1805689495,
+      658760614,
+      1021608976,
+      4150672,
+      0,
+      121750731
+    ]
+  },
+  "words": {
+    "max_each_length": 11,
+    "all_transcripts_through_five": 2683337,
+    "brute_pairs": 3969,
+    "accepted_paths": 16770417,
+    "canonical_pairs": 16769025,
+    "equal_length_pairs": 5592405,
+    "canonical_last_diagonal_after_gaps": 1655864,
+    "accepted_noncanonical_block_failures": 1376,
+    "first_block_counterexample": {
+      "X": "01111110",
+      "Y": "0",
+      "accepted": "DDDDDDDM",
+      "optimum": "MDDDDDDD"
+    }
+  },
+  "graph_controls": {
+    "badcap": "Audit failure: destination history/run at 469 letter 0",
+    "badflip": "Audit failure: destination history/run at 0 letter 1",
+    "badweight": "Audit failure: edge key at 0 letter 0",
+    "allblocks": "Audit failure: noncanonical block at 382 letter 2",
+    "swap": "Audit failure: separate marks at 256 letter 257",
+    "lost": "Audit failure: missing canonical at 3 letter 3",
+    "last": "Audit failure: separate marks at 128 letter 128"
+  }
+}

@@ -1,0 +1,4 @@
+rows 213602216 edges 827164206 failed 0 slack_less_than_V 0
+minimum 126097392883628 row 280120 V 1 max 16846405142194789
+floor_min_4096_slack_over_V 280147300 row 2886229 slack 22319148937520623 V 326325593284
+PASS strict inequalities

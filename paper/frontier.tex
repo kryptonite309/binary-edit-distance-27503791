@@ -1,0 +1,207 @@
+\section{A rectangular frontier of competing paths}\label{sec:frontier}
+
+For fixed inputs, minimize the pair consisting of the alignment cost
+and then the lexicographic operation word with
+$\diagop<\delop<\insop$, as in~\cite{Kawane}.
+Call the result canonical. The operation word determines the columns
+for fixed inputs, so the minimizer exists and is unique.
+Two distinct operation words with the same consumption cannot be
+prefixes of one another. They have a first disagreement which persists
+under a common prefix and suffix. A cheaper factor, or one of equal
+cost with a smaller operation word, could therefore replace the
+corresponding factor of a canonical alignment. It follows that every
+factor of the latter is canonical for its own pair of substrings.
+
+The omission of a tie criterion for the number of gaps does not have
+to preserve the selected word. For example, for $0010011$ and $1001100$
+the minimum cost is four. The order above selects
+$\delop^2\diagop^5\insop^2$.
+Minimizing the number of gaps before breaking ties lexicographically
+selects $\insop\diagop^6\delop$. Both have minimum cost.
+
+\subsection{What a rejection certifies}\label{sec:witness}
+
+Choose lag limits $W_{\xx},W_{\yy}\ge1$. Each side $s\in\{\xx,\yy\}$
+has its own limit $W=W_s$. Write $\gapop_{\xx}=\delop$ and
+$\gapop_{\yy}=\insop$, and use $\bar s$ for the opposite side.
+At a prefix $P$ let $K$ be the number of bits already read on side $s$,
+capped at $W$, and let $R$ be the length of the trailing
+$\gapop_s$ run, also capped at $W$. Store the last $K$ bits in a
+buffer, indexed from newest to oldest by $1,\ldots,K$.
+
+The side has slots $f_r$, $1\le r\le W$, with the unused value
+$\infty$. Every finite slot has a witness $Q$ spelling all bits of
+$P$ except the last $r$ on side $s$, with
+\begin{equation}\label{eq:score}
+ f_r=2\bigl(\cost(Q)+r-\cost(P)\bigr)-\varepsilon,
+ \qquad\varepsilon\in\{0,1\}.
+\end{equation}
+We require an established first disagreement in the operation words
+of $Q$ and $P$, present in both words. If $\varepsilon=1$, then $Q$
+is smaller there. No tie advantage is needed for $\varepsilon=0$.
+An established disagreement cannot move under further extensions.
+A negative score, even temporarily, gives a better prefix after
+completing $Q$ with $r$ gaps $\gapop_s$. This suffices to reject $P$.
+
+For $1\le r\le R$, the prefix obtained from $P$ by removing its last
+$r$ gaps is a \emph{pending origin}. Its cost is $\cost(P)-r$.
+It is still a prefix of $P$, so only a later divergence can determine
+a tie. The interval $1\le r\le R$ is left empty in the stored scores.
+
+\subsection{The update}\label{sec:update}
+
+Initially both buffers and runs are empty and all slots are infinite.
+Update both sides from the old state, discarding a column if either
+side rejects. Let $g_r$ denote new scores. Set $f_0=f_{W+1}=g_{W+1}
+=\infty$ and use $\infty+a=\infty$ for finite $a$.
+A minimum over several offers retains a witness for any minimizing
+finite offer. An offer involving an unavailable bit is omitted.
+After a successful update, append each newly consumed bit to the
+corresponding buffer and truncate to its limit. We write $[B]$
+for the indicator of a proposition $B$.
+
+\paragraph{Actual diagonal.}
+Let $e$ be its mismatch cost. For each side define $m_r$ to be the
+mismatch between the old bit at position $r$ of its buffer and the
+incoming bit on the opposite side. Reset the run to zero. For
+$r=W,W-1,\ldots,1$ put
+\begin{align}
+ a_r &= 2(m_r-e)+
+   \begin{cases}
+    -1 & r\le R,\\
+    f_r & r>R,
+   \end{cases} \label{eq:same}\\
+ b_r &=4-2e+
+   \begin{cases}
+    0 & r=1,\\
+    -[s=\yy] & r=R+1>1,\\
+    f_{r-1} & \text{otherwise},
+   \end{cases} \label{eq:growth}\\
+ g_r&=\min\{a_r,b_r,g_{r+1}\}.\label{eq:diag}
+\end{align}
+Reject if $g_1<0$. In particular $a_r=\infty$ for $r>K$.
+
+\paragraph{Actual gap consuming side $s$.}
+Set $R'=\min(W,R+1)$. Leave the slots through $R'$ empty and put
+$g_r=f_{r-1}$ for $R'<r\le W$. The other side's update, given next,
+detects an adjacent gap in the opposite direction.
+
+\paragraph{Actual gap consuming side $\bar s$.}
+Reject if $R>0$. Otherwise retain the zero run. Define $m_j$ as before
+against the new bit of $\bar s$. For $r=W,W-1,\ldots,0$ put
+\begin{equation}\label{eq:cross}
+ g_r=\min\{f_r,\, f_{r+1}+2m_{r+1}-4,\,g_{r+1}\}.
+\end{equation}
+Reject if $g_0<0$, then discard the temporary slot at zero.
+
+\begin{lemma}[One-sided soundness]\label{lem:sound}
+Every finite offer used for rejection or retention has a witness
+as in~\eqref{eq:score}. Every canonical alignment survives.
+\end{lemma}
+\begin{proof}
+Induct on the number of columns. There are no witnesses at the root.
+Consider an actual diagonal. At old lag $r$, a competitor can take a
+diagonal with the oldest missing bit and the incoming opposite bit.
+The lag stays $r$, and its score changes by $2(m_r-e)$. At a pending
+origin this diagonal is the first disagreement and precedes either
+gap, giving the discount in~\eqref{eq:same}.
+An opposite gap increases lag by one. Its own cost and the lag
+each increase by one while the actual cost increases by $e$, giving
+$4-2e$ in~\eqref{eq:growth}. The fresh gap at $r=1$ diverges from
+the actual diagonal and loses a cost tie. For $r=R+1>1$ it replaces
+the first of the last $R$ actual gaps and wins the tie exactly when
+that gap was an insertion. Earlier pending growth offers need not be
+generated.
+
+For an actual $\gapop_s$, a competitor can pause. Its lag and the
+actual cost both rise by one. For an actual $\gapop_{\bar s}$,
+copying the gap preserves the score. A competitor diagonal from
+lag $r+1$ consumes the oldest missing bit, adds $m_{r+1}$ to its
+cost and reduces lag by one. Since the actual cost rises by one,
+this gives the middle term in~\eqref{eq:cross}.
+Adjacent opposite gaps can always be replaced by a diagonal of
+cost at most one.
+
+Finally, a competitor at lag $r+1$ can consume a missing bit by a
+gap to reach lag $r$ at unchanged score. This justifies every
+descending minimum. Inherited divergences persist, and the fresh
+ones were checked above. Thus each rejection gives an improvement
+at identical consumed lengths. The factor property excludes such a
+rejection on a canonical path. The proof requires neither all
+competitors nor a characterization of all accepted words.
+\end{proof}
+
+\subsection{Occupancy and score differences}
+
+\begin{lemma}\label{lem:shape}
+On a surviving prefix the finite slots are precisely $R<r\le K$.
+They are nonnegative and nondecreasing on this interval. Each
+satisfies $f_r\le4r$, and the first finite entry is at most four.
+Adjacent finite entries satisfy
+\begin{equation}\label{eq:delta}
+                 0\le f_{r+1}-f_r\le4+[s=\yy] .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The assertions hold at the root. A gap on the side shifts the interval
+and run together, possibly dropping the last slot. An opposite gap
+requires $R=0$, copies each slot and adds offers only from larger
+lags. A diagonal resets the run. Its fresh offer fills lag one.
+Pending diagonals fill the old run with scores at most one.
+Growth from the last pending origin or a finite slot fills the
+remaining interval through $\min(W,K+1)$, with increment at most four.
+There is no offer at greater lag. These alternatives prove occupancy,
+the $4r$ bound and the first-entry bound. The descending minima give
+monotonicity, so the sign tests guarantee nonnegativity.
+
+For the difference bound fix adjacent finite new entries $g_r,g_{r+1}$.
+Equality holds if $g_r$ is inherited from $g_{r+1}$. The side-gap
+shift preserves old differences. In~\eqref{eq:cross} the offer
+$g_{r+1}\le f_{r+1}$ bounds the difference by the old difference if
+$g_r=f_r$, and by four if $g_r$ came from a diagonal.
+
+For an actual diagonal, suppose first that $r\le R$. If $r<R$ the
+next pending diagonal gives $g_{r+1}\le1$, and if $r=R$ pending
+growth gives $g_{r+1}\le4$. For $r>R$, the next slot has the offer
+$g_{r+1}\le f_r+4-2e$. Subtract the minimizing offer at $r$.
+With $a_r$ the difference is at most $4-2m_r$.
+With $b_r$ it is at most the old difference if $r>R+1$,
+at most $f_1\le4$ if $r=1$, and at most $f_r+[s=\yy]\le4+[s=\yy]$
+if $r=R+1>1$, since $f_r$ was the old first finite entry.
+This completes the induction.
+\end{proof}
+
+Both upper bounds are sharp. The columns $00,00$ give scores
+$(4,8)$ on the first side at width at least two. The columns
+$00,I1,00$ give the second side, at width at least three, scores
+$(1,3,8)$, witnessed by the operation words
+$\diagop\diagop$, $\diagop\delop$ and $\delop\delop$.
+The first score and subsequent differences fit in three bits with
+code seven reserved for empty slots. For limits at most six,
+six such fields, six history bits and two three-bit counts fit
+in one 32-bit word per side. In the implementation one count is $R$
+and the other is $K$ capped at the history length $H$ defined below.
+For $H<W$ the value of $K$ is still the largest finite index, or $R$
+if there is none, by Lemma~\ref{lem:shape}. The buffer retains all
+$K$ bits. Thus the encoding discards no score or necessary history.
+
+\subsection{Complementation and path identity}\label{sec:quotient}
+
+Complement both buffers and all incoming bits at once. The costs,
+runs and score updates are unchanged. As representative after each
+column, take the state in which the newest first-side bit is zero,
+using the second side if the first is empty. The empty state is fixed.
+An arc of the quotient is identified by its source and the input
+column in the source's orientation. There is one arc per surviving
+column even if several share a destination.
+
+Starting at the root with flip bit zero, recover the actual input
+column by complementing the arc's column if this bit is set.
+Separately, apply the arc's column to the source representative.
+Toggle the bit precisely when this unnormalized successor has to
+be complemented to obtain the destination representative.
+These rules invert the encoding of a path and preserve costs. Thus
+the canonical paths meet the first two hypotheses of
+Proposition~\ref{prop:mass}. This reasoning requires labels, including
+their multiplicities, even if the implementation later assigns several
+labels the same weight.

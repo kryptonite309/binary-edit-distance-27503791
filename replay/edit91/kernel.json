@@ -1,0 +1,25 @@
+{
+  "export_file_path": "proof.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "EditPower.span_five",
+    "EditPower.rectangular",
+    "EditPower.square",
+    "PrefixMass.finite",
+    "PrefixMass.eventual",
+    "EditEndpoint.extra_digit",
+    "EditEndpoint.separated",
+    "EditEndpoint.square_eventual"
+  ],
+  "pp_output_path": "terms.txt",
+  "pp_to_stdout": false,
+  "print_success_message": true
+}

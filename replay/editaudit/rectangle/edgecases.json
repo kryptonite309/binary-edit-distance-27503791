@@ -1,0 +1,52 @@
+{
+  "checkers": [
+    "integer.cpp",
+    "biginteger.cpp"
+  ],
+  "fixtures": [
+    {
+      "name": "eight high products",
+      "rows": 2,
+      "min_slack": 144115188075855871,
+      "ratio": "1",
+      "rejected": false
+    },
+    {
+      "name": "sum exceeds signed 64-bit",
+      "rows": 2,
+      "min_slack": -9086519502435939126556331721359360,
+      "ratio": "-7881299347898360",
+      "rejected": true
+    },
+    {
+      "name": "one unit slack",
+      "rows": 2,
+      "min_slack": 1,
+      "ratio": "1/1024",
+      "rejected": false
+    },
+    {
+      "name": "zero slack",
+      "rows": 2,
+      "min_slack": 0,
+      "ratio": "0",
+      "rejected": true
+    },
+    {
+      "name": "negative slack",
+      "rows": 2,
+      "min_slack": -1125899906842624,
+      "ratio": "-1125899906842624/1023",
+      "rejected": true
+    },
+    {
+      "name": "unit slack on two rows",
+      "rows": 2,
+      "min_slack": 1,
+      "ratio": "1/3",
+      "rejected": false
+    }
+  ],
+  "generated_positive_matrices": 32,
+  "generated_rows_per_checker": 4064
+}
